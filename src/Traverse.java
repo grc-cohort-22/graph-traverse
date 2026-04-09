@@ -28,6 +28,39 @@ public class Traverse {
     v45.neighbors = new ArrayList<>(List.of(v23));
     v23.neighbors = new ArrayList<>(List.of());
     v67.neighbors = new ArrayList<>(List.of(v91));
+    System.out.println(sum(v7));
+  }
+  public static void traverse(Vertex<?> current) {
+    if (current == null) return; 
+    traverse(current, new HashSet());
+  }
+  public static void traverse(Vertex<?> current, HashSet seen) {
+    if (current == null) return;
+
+    System.out.println(current.data);
+    seen.add(current);
+
+    if (current.neighbors == null) return;
+    for (Vertex<?> neighbor : current.neighbors) {
+      if (!seen.contains(neighbor))
+      traverse(neighbor, seen);
+    }
   }
 
+  public static int sum(Vertex<Integer> current) {
+    if (current == null) return 0;
+    return sum(current, new HashSet<>());
+  }
+  public static int sum(Vertex<Integer> current, HashSet seen) {
+    if (current == null) return 0;
+    if (seen.contains(current)) return 0;
+    if (current.neighbors == null) return current.data;
+    seen.add(current);
+    int output = current.data;
+
+    for (Vertex<Integer> neighbor : current.neighbors) {
+      output = output + sum(neighbor, seen);
+    }
+    return output;
+  }
 }
