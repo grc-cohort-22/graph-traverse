@@ -7,8 +7,8 @@ public class Traverse {
   public static void main(String[] args) {
     // See below site for visualization of this graph
     // https://auberonedu.github.io/graph-explore/graph_site/viz.html
-    Vertex<Integer> v3  = new Vertex<>(3);
-    Vertex<Integer> v7  = new Vertex<>(7);
+    Vertex<Integer> v3 = new Vertex<>(3);
+    Vertex<Integer> v7 = new Vertex<>(7);
     Vertex<Integer> v12 = new Vertex<>(12);
     Vertex<Integer> v34 = new Vertex<>(34);
     Vertex<Integer> v56 = new Vertex<>(56);
@@ -18,16 +18,65 @@ public class Traverse {
     Vertex<Integer> v23 = new Vertex<>(23);
     Vertex<Integer> v67 = new Vertex<>(67);
 
-    v3.neighbors  = new ArrayList<>(List.of(v7, v34));
-    v7.neighbors  = new ArrayList<>(List.of(v12, v45, v34, v56));
+    v3.neighbors = new ArrayList<>(List.of(v7, v34));
+    v7.neighbors = new ArrayList<>(List.of(v12, v45, v34, v56));
     v12.neighbors = new ArrayList<>(List.of(v7, v56, v78));
-    v34.neighbors = new ArrayList<>(List.of(v34, v91)); 
+    v34.neighbors = new ArrayList<>(List.of(v34, v91));
     v56.neighbors = new ArrayList<>(List.of(v78));
     v78.neighbors = new ArrayList<>(List.of(v91));
     v91.neighbors = new ArrayList<>(List.of(v56));
     v45.neighbors = new ArrayList<>(List.of(v23));
     v23.neighbors = new ArrayList<>(List.of());
     v67.neighbors = new ArrayList<>(List.of(v91));
+    // Set<Vertex<?>> seen = new HashSet<>();
+    // traverse(v7);
+    System.out.println(sum(v7));
+  }
+
+  public static int sum(Vertex<Integer> current) {
+    return sum(current, new HashSet<>());
+  }
+
+  private static int sum(Vertex<Integer> current, Set<Vertex<Integer>> visited) {
+
+    if (current == null || visited.contains(current))
+      return 0;
+
+    visited.add(current);
+    int total = current.data;
+
+    for (Vertex<Integer> neghbor : current.neighbors) {
+      total += sum(neghbor, visited);
+    }
+
+    return total;
+
+  }
+
+  public static void traverse(Vertex<?> current) {
+
+    Set<Vertex<?>> visted = new HashSet<>();
+    traverse(current, visted);
+
+  }
+
+  // print every vertics value reachable form current including current intelf
+  private static void traverse(Vertex<?> current, Set<Vertex<?>> visited) {
+
+    if (visited.contains(current))
+      return;
+
+    if (current == null)
+      return;
+    visited.add(current);
+
+    System.out.println(current.data);
+
+    for (Vertex<?> neighbor : current.neighbors) {
+
+      traverse(neighbor, visited);
+    }
+
   }
 
 }
