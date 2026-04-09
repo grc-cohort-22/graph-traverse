@@ -3,6 +3,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+
 public class Traverse {
   public static void main(String[] args) {
     // See below site for visualization of this graph
@@ -28,6 +29,54 @@ public class Traverse {
     v45.neighbors = new ArrayList<>(List.of(v23));
     v23.neighbors = new ArrayList<>(List.of());
     v67.neighbors = new ArrayList<>(List.of(v91));
+
+    Set<Vertex<?>> seen = new HashSet<>();
+    // traverse(v7);
+    System.out.println(sum(v7));
+  }
+
+  public static int sum(Vertex<Integer> current) {
+    return sum (current, new HashSet<>());
+  }
+
+  public static int sum(Vertex<Integer> current, Set<Vertex<Integer>> visitied) {
+    if (current == null || visitied.contains(current)) return 0;
+
+    visitied.add(current);
+
+    int total = current.data;
+
+    for (Vertex<Integer> neighbor : current.neighbors) {
+      total += sum(neighbor, visitied);
+    }
+
+    return total;
+  }
+
+  public static void traverse(Vertex<?> current, Set<Vertex<?>> visible) {
+    //if the current that we passed in the for-loop is in the visible set
+    if (visible.contains(current)) {
+      return;
+    }
+    if (current == null) {
+      return;
+    }
+    
+    // if the current that we passes is NOT in the set, add it in the set.
+    visible.add(current);
+
+    System.out.println(current.data);
+    //for each of our current vertexes neighbor, we want to go into each of them via recurssion
+    for (Vertex<?> neighbor : current.neighbors) {
+      traverse(neighbor, visible);
+    }
+  }
+
+  public static void traverse(Vertex<?> current) {
+    Set<Vertex<?>> visited = new HashSet<>();
+
+    traverse(current, visited);
+
   }
 
 }
